@@ -1,0 +1,423 @@
+/* Futuristic UI Styles */
+:root {
+  --primary-glow: rgba(0, 255, 170, 0.8);
+  --secondary-glow: rgba(30, 144, 255, 0.7);
+  --accent-color: #00ffaa;
+  --dark-bg: #121212;
+  --darker-bg: #0a0a0a;
+  --element-bg: rgba(20, 25, 30, 0.7);
+  --border-glow: 0 0 8px var(--accent-color);
+  --hologram-color: rgba(0, 255, 170, 0.2);
+  --hologram-border: rgba(0, 255, 170, 0.5);
+  --disconnect-color: #ff3860;
+}
+
+/* Full screen container */
+.futuristic-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--darker-bg);
+  color: white;
+  font-family: 'Orbitron', 'Rajdhani', monospace, sans-serif;
+  cursor: none;
+}
+
+/* Binary rain canvas */
+.binary-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Holographic UI overlay */
+.holographic-ui {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* HUD elements in corners */
+.hud-element {
+  position: absolute;
+  padding: 15px;
+  background-color: var(--element-bg);
+  border: 1px solid var(--hologram-border);
+  border-radius: 5px;
+  box-shadow: var(--border-glow);
+  z-index: 10;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+/* Scanner status with pulsing effect */
+.scanner-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scanner-pulse {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 170, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 255, 170, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 170, 0);
+  }
+}
+
+/* Timestamp display */
+.timestamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.timestamp .label {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.timestamp .value {
+  font-size: 14px;
+  color: var(--accent-color);
+}
+
+/* Connection status */
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.connection-status .status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.connected .status-indicator {
+  background-color: var(--accent-color);
+  box-shadow: 0 0 5px var(--accent-color);
+}
+
+.disconnected .status-indicator {
+  background-color: var(--disconnect-color);
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.disconnected {
+  color: var(--disconnect-color);
+}
+
+/* System info with blinking cursor */
+.system-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.blinking-cursor {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Main message display - Default size (for normal text) */
+.message-display {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 800px;
+  transition: all 0.5s ease-in-out;
+}
+
+/* Adaptive sizing for different text lengths */
+.normal-text {
+  width: 80%;
+  height: 300px;
+}
+
+.medium-text {
+  width: 85%;
+  height: 400px;
+}
+
+.long-text {
+  width: 90%;
+  height: 70vh;
+  max-height: 600px;
+}
+
+.message-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(10, 15, 20, 0.7);
+  border: 1px solid var(--hologram-border);
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: var(--border-glow);
+  transform-style: preserve-3d;
+  animation: holographic-float 6s ease-in-out infinite;
+  transition: all 0.5s ease-in-out;
+  overflow: auto;
+}
+
+/* Scrollbar styling for long text */
+.long-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.long-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.long-container::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 5px;
+}
+
+.long-container {
+  padding: 30px;
+  overflow-y: auto; /* Enable scrolling for very long text */
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.medium-container {
+  padding: 25px;
+  overflow-y: auto;
+}
+
+@keyframes holographic-float {
+  0%, 100% { transform: translateY(0) rotateX(0deg); }
+  50% { transform: translateY(-10px) rotateX(2deg); }
+}
+
+.message-text {
+  font-size: 3.5rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Adaptive font sizes */
+.normal-size {
+  font-size: 3.5rem;
+}
+
+.medium-size {
+  font-size: 2.8rem;
+}
+
+.long-size {
+  font-size: 2rem;
+  text-align: left;
+  width: 100%;
+}
+
+.glow-text {
+  color: white;
+  text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow), 0 0 30px var(--secondary-glow);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow), 0 0 30px var(--secondary-glow);
+  }
+  to {
+    text-shadow: 0 0 15px var(--primary-glow), 0 0 25px var(--primary-glow), 0 0 35px var(--secondary-glow), 0 0 45px var(--secondary-glow);
+  }
+}
+
+/* Awaiting message animation */
+.awaiting-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.scanning-line {
+  width: 80%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  animation: scanning 2s infinite;
+}
+
+@keyframes scanning {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Decorative circles */
+.decorative-circles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.2;
+  border: 2px solid var(--hologram-border);
+}
+
+.c1 {
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  left: 10%;
+  animation: rotate 20s linear infinite;
+}
+
+.c2 {
+  width: 200px;
+  height: 200px;
+  bottom: 15%;
+  right: 15%;
+  animation: rotate 15s linear infinite reverse;
+}
+
+.c3 {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  left: -150px;
+  animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Add some tech lines around the interface */
+.futuristic-container::before,
+.futuristic-container::after {
+  content: '';
+  position: absolute;
+  background-color: var(--accent-color);
+  opacity: 0.2;
+  z-index: 3;
+}
+
+.futuristic-container::before {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+}
+
+.futuristic-container::after {
+  top: 10px;
+  bottom: 10px;
+  right: 10px;
+  width: 1px;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 1200px) {
+  .normal-size { font-size: 3rem; }
+  .medium-size { font-size: 2.5rem; }
+  .long-size { font-size: 1.8rem; }
+}
+
+@media (max-width: 768px) {
+  .normal-size { font-size: 2.5rem; }
+  .medium-size { font-size: 2rem; }
+  .long-size { font-size: 1.5rem; }
+  
+  .normal-text { height: 250px; }
+  .medium-text { height: 350px; }
+  .long-text { height: 60vh; }
+  
+  .hud-element {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .normal-size { font-size: 2rem; }
+  .medium-size { font-size: 1.6rem; }
+  .long-size { font-size: 1.2rem; }
+  
+  .normal-text { width: 90%; height: 200px; }
+  .medium-text { width: 95%; height: 300px; }
+  .long-text { width: 98%; height: 50vh; }
+  
+  .hud-element {
+    font-size: 10px;
+    padding: 8px;
+  }
+  
+  .top-left, .top-right, .bottom-left, .bottom-right {
+    margin: 5px;
+  }
+}
+
+/* Font preload (for Orbitron if available) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
